@@ -1,13 +1,15 @@
 package database
 
-type InMemoryStore interface {
-	Set(key, val string)
-	Get(key string) (string, bool)
-	Delete(key string)
-}
+import (
+	"context"
+
+	"github.com/thepratiksah/go-api-learn/internal/model"
+)
 
 type UserRepositoryInterface interface {
-	CreateNewUser(key, val string)
-	GetUser(key string) (string, error)
-	DeleteUser(key string)
+	CreateUser(ctx context.Context, user model.User) error
+	GetUserByID(ctx context.Context, id uint) (*model.User, error)
+	GetUserByEmail(ctx context.Context, email string) (*model.User, error)
+	UpdateUser(ctx context.Context, user model.User) (bool, error)
+	DeleteUser(ctx context.Context, id uint) (bool, error)
 }
