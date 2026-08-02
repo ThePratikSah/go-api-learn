@@ -8,6 +8,6 @@ type InMemoryStore interface {
 
 type UserRepositoryInterface interface {
 	CreateNewUser(key, val string)
-	GetUser(key string) string
+	GetUser(key string) (string, error)
 	DeleteUser(key string)
 }
