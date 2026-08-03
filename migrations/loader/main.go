@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"ariga.io/atlas-provider-gorm/gormschema"
-	"github.com/thepratiksah/go-api-learn/internal/model"
+	"github.com/thepratiksah/quik-auth/internal/model"
 )
 
 func main() {

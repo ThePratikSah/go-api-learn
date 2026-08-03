@@ -8,7 +8,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/thepratiksah/go-api-learn/internal/app"
+	"github.com/thepratiksah/quik-auth/internal/app"
 )
 
 func main() {

@@ -9,12 +9,12 @@ import (
 	"gorm.io/gorm"
 )
 
-type Sqlite3 struct {
+type Sql struct {
 	DB    *gorm.DB
 	SQLDB *sql.DB
 }
 
-func NewSqlite() *Sqlite3 {
+func NewSql() *Sql {
 	db, err := gorm.Open(sqlite.Open("go.db"), &gorm.Config{})
 	if err != nil {
 		log.Fatal(err)
@@ -31,12 +31,12 @@ func NewSqlite() *Sqlite3 {
 	}
 	fmt.Println("Successfully connected to SQLite without CGO!")
 
-	return &Sqlite3{
+	return &Sql{
 		DB:    db,
 		SQLDB: sqlDB,
 	}
 }
 
-func (s *Sqlite3) Close() error {
+func (s *Sql) Close() error {
 	return s.SQLDB.Close()
 }

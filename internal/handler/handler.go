@@ -5,9 +5,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/thepratiksah/go-api-learn/internal/helper"
-	"github.com/thepratiksah/go-api-learn/internal/model"
-	"github.com/thepratiksah/go-api-learn/internal/repository"
+	"github.com/thepratiksah/quik-auth/internal/helper"
+	"github.com/thepratiksah/quik-auth/internal/model"
+	"github.com/thepratiksah/quik-auth/internal/repository"
 	"gorm.io/gorm"
 )
 

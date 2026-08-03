@@ -6,38 +6,38 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/thepratiksah/go-api-learn/internal/database"
-	"github.com/thepratiksah/go-api-learn/internal/handler"
-	"github.com/thepratiksah/go-api-learn/internal/repository"
+	"github.com/thepratiksah/quik-auth/internal/database"
+	"github.com/thepratiksah/quik-auth/internal/handler"
+	"github.com/thepratiksah/quik-auth/internal/repository"
+	"github.com/thepratiksah/quik-auth/internal/routes"
 )
 
 type App struct {
 	server *http.Server
-	sqlite *database.Sqlite3
+	sql    *database.Sql
 }
 
 func NewApp(addr string) *App {
 	// 1. Init infrastructure (DB, cache)
-	sqlite := database.NewSqlite()
+	sql := database.NewSql()
 
 	// 2. Init repositories & services
-	userRepo := repository.NewUserRepository(sqlite)
+	userRepo := repository.NewUserRepository(sql)
 
 	// 3. Init handlers
 	userHandler := handler.NewHandler(userRepo)
 
 	// 4. Setup router & routes
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("POST /signup", userHandler.CreateUser)
-	mux.HandleFunc("POST /login", userHandler.LoginUser)
+	router := routes.RegisterRoutes(routes.Handler{
+		User: userHandler,
+	})
 
 	return &App{
 		server: &http.Server{
 			Addr:    addr,
-			Handler: mux,
+			Handler: router,
 		},
-		sqlite: sqlite,
+		sql: sql,
 	}
 }
 
@@ -56,5 +56,5 @@ func (a *App) Stop(ctx context.Context) error {
 	}
 
 	log.Println("Closing database connections...")
-	return a.sqlite.Close()
+	return a.sql.Close()
 }

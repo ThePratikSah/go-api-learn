@@ -3,7 +3,7 @@ package database
 import (
 	"context"
 
-	"github.com/thepratiksah/go-api-learn/internal/model"
+	"github.com/thepratiksah/quik-auth/internal/model"
 )
 
 type UserRepositoryInterface interface {
